@@ -1,0 +1,38 @@
+GUI:
+  # '#' - filler item
+  # 'x' - air
+  # 'P' - player profile
+  # 'S' - info sign
+
+  structure:
+    - ' # # # # S # # # # '
+    - ' # x x x x x x x # '
+    - ' # x D x x x x x # '
+    - ' # x x x x x x x # '
+    - ' # # # # P # # # # '
+
+  items:
+    D: "drwal.yml"
+
+  title: '<white>ꐠ <#A0A0A0>» <white>Prace'
+
+  info-sign:
+    material: BAMBOO_HANGING_SIGN
+    display-name: "<#A0A0A0>ℹ <#FFD27F>Informacje"
+    lore:
+      - '   <#ffffff>Odbieraj codzienne nagrody,'
+      - '   <#ffffff>buduj swoją serię dni pod rząd'
+      - '   <#ffffff>i ciesz się darmowymi przedmiotami!'
+      - ''
+
+drwal:
+  npc-name: "drwal"
+  dialog:
+    - ticks: 5
+      message: "6767"
+
+    - ticks: 20
+      message: "20 ticków opóźnienia"
+
+    - ticks: 40
+      message: "40 ticków opóźnienia"

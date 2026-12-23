@@ -1,0 +1,22 @@
+#Display in main GUI
+display:
+  material: STONE
+
+requirements:
+  - "break_stone >= 200"
+  - "break_oak < break_stone"
+
+
+#GUI of this job (when u click on it in main GUI)
+GUI:
+  # '#' - filler item
+  # 'S' - info sign
+  # 'x' - air
+
+
+  structure:
+    - ' # # # # S # # # # '
+    - ' # x x x x x x x # '
+    - ' # x x x x x x x # '
+    - ' # x x x x x x x # '
+    - ' # # # # # # # # # '

@@ -1,0 +1,19 @@
+name: KaliJobs
+version: '1.0'
+
+main: net.kali.kaliJobs.KaliJobs
+api-version: '26.3' #26.4.1
+load: POSTWORLD
+
+authors: [ Kali_Jesc ]
+
+depend:
+  - FancyNpcs
+  - Skript
+
+commands:
+  jobs:
+    usage: jobs
+    aliases:
+      - prace
+    permission-message: "&cNie posiadasz permisji do tej komendy."

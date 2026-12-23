@@ -1,0 +1,111 @@
+package net.kali.kaliJobs;
+
+import ch.njol.skript.Skript;
+import net.kali.kaliJobs.CMD.JobCMD;
+import net.kali.kaliJobs.Configs.CVConfigManager;
+import net.kali.kaliJobs.Configs.ConfigManager;
+import net.kali.kaliJobs.FancyNPCs.FancyNPCsExpansion;
+import net.kali.kaliJobs.Managers.CVManager;
+import net.kali.kaliJobs.Managers.GuiManager;
+import net.kali.kaliJobs.Managers.JobConfigManager;
+import net.kali.kaliJobs.Skript.ElementsModule;
+import org.bukkit.Bukkit;
+import org.bukkit.command.PluginCommand;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.skriptlang.skript.addon.SkriptAddon;
+
+public final class KaliJobs extends JavaPlugin {
+    private ConfigManager configManager;
+    private CVConfigManager cvConfigManager;
+    private JobConfigManager jobConfigManager;
+
+    private GuiManager guiManager;
+    private CVManager cvManager;
+
+    //Expansions
+    private FancyNPCsExpansion fancyNPCsExpansion;
+    private SkriptAddon skriptAddon;
+
+    KaliJobs instance;
+
+    @Override
+    public void onEnable() {
+        instance = this;
+
+        configManager = new ConfigManager(this);
+        cvConfigManager = new CVConfigManager(this);
+        jobConfigManager = new JobConfigManager(this);
+
+        guiManager = new GuiManager(this);
+        cvManager = new CVManager(this);
+
+        registerExpansions();
+        reload();
+
+        registerCommands();
+        registerEvents();
+    }
+
+    @Override
+    public void onDisable() {
+        // Plugin shutdown logic
+    }
+
+    public void reload() {
+        configManager.reload();
+        cvConfigManager.reload();
+
+        guiManager.reload();
+        cvManager.reload();
+
+        fancyNPCsExpansion.reload();
+    }
+
+    public void registerExpansions() {
+        fancyNPCsExpansion = new FancyNPCsExpansion(this);
+        fancyNPCsExpansion.register();
+
+        //Skript
+        skriptAddon = Skript.instance().registerAddon(KaliJobs.class, getName());
+        skriptAddon.loadModules(new ElementsModule());
+    }
+
+    public void registerCommands() {
+        PluginCommand cmd = getCommand("jobs");
+
+        JobCMD jobCMD = new JobCMD(this);
+        cmd.setExecutor(jobCMD);
+    }
+
+    public void registerEvents() {
+        Bukkit.getPluginManager().registerEvents(new Listeners(), this);
+    }
+
+    public KaliJobs getInstance() {
+        return instance;
+    }
+    public SkriptAddon getSkriptAddon() {
+        return skriptAddon;
+    }
+
+    public ConfigManager getConfigManager() {
+        return configManager;
+    }
+    public CVConfigManager getCvConfigManager() {
+        return cvConfigManager;
+    }
+    public JobConfigManager getJobConfigManager() {
+        return jobConfigManager;
+    }
+
+    public GuiManager getGuiManager() {
+        return guiManager;
+    }
+    public CVManager getCvManager() {
+        return cvManager;
+    }
+
+    public FancyNPCsExpansion getFancyNPCsExpansion() {
+        return fancyNPCsExpansion;
+    }
+}
