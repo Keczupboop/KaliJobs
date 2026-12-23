@@ -25,6 +25,6 @@ public class CVConfigManager {
     }
 
     public List<String> getCVEntries() {
-        return config.getStringList("entries");
+        return config.getStringList("keys");
     }
 }

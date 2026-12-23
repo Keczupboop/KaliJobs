@@ -1,6 +1,10 @@
 #Display in main GUI
 display:
   material: STONE
+  display-name: "Drwal"
+  lore:
+    - "67"
+    - "67"
 
 requirements:
   - "break_stone >= 200"

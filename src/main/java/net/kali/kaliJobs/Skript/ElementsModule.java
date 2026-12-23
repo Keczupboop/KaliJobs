@@ -13,6 +13,7 @@ public class ElementsModule implements AddonModule {
     @Override
     public void load(SkriptAddon addon) {
         SyntaxRegistry registry = moduleRegistry(addon);
-        IncreaseCVEntry.register(registry);
+        ManipulateCVEntry.register(registry);
+        GetCVValue.register(registry);
     }
 }

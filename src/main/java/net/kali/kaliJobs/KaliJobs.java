@@ -4,6 +4,7 @@ import ch.njol.skript.Skript;
 import net.kali.kaliJobs.CMD.JobCMD;
 import net.kali.kaliJobs.Configs.CVConfigManager;
 import net.kali.kaliJobs.Configs.ConfigManager;
+import net.kali.kaliJobs.Expansions.PlaceholderAPIExpansion;
 import net.kali.kaliJobs.FancyNPCs.FancyNPCsExpansion;
 import net.kali.kaliJobs.Managers.CVManager;
 import net.kali.kaliJobs.Managers.GuiManager;
@@ -62,12 +63,20 @@ public final class KaliJobs extends JavaPlugin {
     }
 
     public void registerExpansions() {
+        if (getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
+            new PlaceholderAPIExpansion(this).register();
+            getLogger().info("Podłączono się do API PlaceholderAPI.");
+        } else {
+            getLogger().info("Nie znaleziono PlaceholderAPI na serwerze. Plugin nie będzie korzystał z PAPI.");
+        }
+
         fancyNPCsExpansion = new FancyNPCsExpansion(this);
         fancyNPCsExpansion.register();
 
         //Skript
         skriptAddon = Skript.instance().registerAddon(KaliJobs.class, getName());
         skriptAddon.loadModules(new ElementsModule());
+        getLogger().info("Podłączono się do Skript.");
     }
 
     public void registerCommands() {

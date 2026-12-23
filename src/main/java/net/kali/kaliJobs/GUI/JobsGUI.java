@@ -3,7 +3,7 @@ package net.kali.kaliJobs.GUI;
 import net.kali.kaliJobs.Configs.JobConfig;
 import net.kali.kaliJobs.Data.JobsGuiInfo;
 import net.kali.kaliJobs.Data.Requirement.RequirementRecord;
-import net.kali.kaliJobs.RequirementsUtils;
+import net.kali.kaliJobs.Utils.RequirementsUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -12,8 +12,6 @@ import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -45,7 +43,7 @@ public class JobsGUI implements InventoryHolder {
 
             JobConfig jobConfig = guiInfo.jobConfigs.get(ch);
 
-            setIfChanged(slot, jobConfig.getItem());
+            setIfChanged(slot, jobConfig.getJobItem());
         }
 
 //        int pageSize = rewardSlots.size();

@@ -1,4 +1,4 @@
-package net.kali.kaliJobs;
+package net.kali.kaliJobs.Utils;
 
 import net.kali.kaliJobs.Data.Requirement.ConfigValue;
 import net.kali.kaliJobs.Data.Requirement.IntValue;

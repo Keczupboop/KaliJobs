@@ -1,23 +1,24 @@
 package net.kali.kaliJobs.Configs;
 
 import net.kali.kaliJobs.Data.Requirement.*;
-import net.kali.kaliJobs.Managers.CVManager;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
-import java.util.function.Consumer;
-import java.util.function.Function;
 
 public class JobConfig {
     public String id;
     private FileConfiguration config;
 
+    private ItemStack jobItem;
     private List<RequirementRecord> requirementRecords;
 
     public JobConfig(String id, FileConfiguration config) {
@@ -25,13 +26,26 @@ public class JobConfig {
         this.config = config;
 
         //All variables
+        this.jobItem = getItemFromConfig();
         this.requirementRecords = getRequirementsFromConfig();
     }
 
-    public ItemStack getItem() {
+    private ItemStack getItemFromConfig() {
         ConfigurationSection displaySection = config.getConfigurationSection("display");
 
         ItemStack item = new ItemStack(Material.valueOf(displaySection.getString("material")));
+
+        List<Component> lore = new ArrayList<>();
+        displaySection.getStringList("lore").forEach(l -> {
+            lore.add(MiniMessage.miniMessage().deserialize(l).decoration(TextDecoration.ITALIC, false));
+        });
+
+        ItemMeta meta = item.getItemMeta();
+        meta.lore(lore);
+
+        meta.displayName(MiniMessage.miniMessage().deserialize(displaySection.getString("display-name")).decoration(TextDecoration.ITALIC, false));
+
+        item.setItemMeta(meta);
         return item;
     }
 
@@ -78,6 +92,9 @@ public class JobConfig {
         return requirements;
     }
 
+    public ItemStack getJobItem() {
+        return jobItem;
+    }
     public List<RequirementRecord> getRequirements() {
         return requirementRecords;
     }

@@ -11,6 +11,9 @@ depend:
   - FancyNpcs
   - Skript
 
+softdepend:
+  - PlaceholderAPI
+
 commands:
   jobs:
     usage: jobs
