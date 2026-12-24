@@ -2,11 +2,15 @@ package net.kali.kaliJobs.Configs;
 
 import net.kali.kaliJobs.Data.InfoSign;
 import net.kali.kaliJobs.Data.JobsGuiInfo;
+import net.kali.kaliJobs.Data.NpcInfo;
+import net.kali.kaliJobs.FancyNPCs.DialogAction;
 import net.kali.kaliJobs.FancyNPCs.DialogRecord;
 import net.kali.kaliJobs.KaliJobs;
+import net.kali.kaliJobs.Utils.DialogUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -36,18 +40,31 @@ public class ConfigManager {
     }
 
     public List<DialogRecord> getDialog(String path) {
-        String fixedPath = path + ".dialog";
-        ConfigurationSection dialogSection = config.getConfigurationSection(fixedPath);
         List<DialogRecord> dialog = new ArrayList<>();
 
-        for (Map<?, ?> entry : config.getMapList(fixedPath)) {
+        for (Map<?, ?> entry : config.getMapList(path)) {
             int ticks = (int) entry.get("ticks");
-            String message = String.valueOf(entry.get("message"));
+            String rawAction = String.valueOf(entry.get("action"));
 
-            dialog.add(new DialogRecord(ticks, message));
+            DialogAction action = DialogUtils.parseAction(rawAction);
+            if (action == null) {
+                Bukkit.getLogger().severe("Akcja " + rawAction + " nie istnieje! Config: config.yml Ścieżka do dialogu: " + path);
+                continue;
+            }
+
+            dialog.add(new DialogRecord(ticks, action));
         }
 
         return dialog;
+    }
+
+    public NpcInfo getNpcInfo() {
+        ConfigurationSection npcSection = config.getConfigurationSection("FancyNPCs");
+
+        return new NpcInfo(
+                npcSection.getString("action-name"),
+                DialogUtils.getDialogFromConfig(config, "FancyNPCs.dialog", "config.yml")
+        );
     }
 
     public InfoSign getInfoSign(String path) {
@@ -79,4 +96,6 @@ public class ConfigManager {
         jobsGuiInfo.format(guiSection.getStringList("structure").toArray(new String[0]));
         return jobsGuiInfo;
     }
+
+
 }

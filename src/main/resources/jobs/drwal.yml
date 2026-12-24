@@ -1,14 +1,30 @@
-#Display in main GUI
-display:
-  material: STONE
-  display-name: "Drwal"
-  lore:
-    - "67"
-    - "67"
+main-gui:
+  #Display in main GUI
+  display:
+    #Lore i display dla nie przejscia requirementów oraz dialogi dla nie przejscia, albo coś takiego ze mowi ci dialog i wtedy masz napisane ze sie nie nadajesz albo ze sie nadajesz. Cos wymysle
+    material: STONE
+    display-name: "Drwal"
+    lore:
+      - "67"
+      - "67"
 
-requirements:
-  - "break_stone >= 200"
-  - "break_oak < break_stone"
+getting-hired:
+  requirements:
+    - "break_stone >= 200"
+    - "break_oak < break_stone"
+
+  passed:
+    - ticks: 20
+      action: message(to wiadomosco od drwala. Przeszedles)
+
+  failed:
+    - ticks: 20
+      action: message(Wiadomosc od drwala, nie przeszedłeś)
+
+
+job:
+  keys:
+    - 67
 
 
 #GUI of this job (when u click on it in main GUI)

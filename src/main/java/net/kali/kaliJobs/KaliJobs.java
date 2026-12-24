@@ -8,8 +8,10 @@ import net.kali.kaliJobs.Expansions.PlaceholderAPIExpansion;
 import net.kali.kaliJobs.FancyNPCs.FancyNPCsExpansion;
 import net.kali.kaliJobs.Managers.CVManager;
 import net.kali.kaliJobs.Managers.GuiManager;
+import net.kali.kaliJobs.Managers.HiringManager;
 import net.kali.kaliJobs.Managers.JobConfigManager;
 import net.kali.kaliJobs.Skript.ElementsModule;
+import net.kali.kaliJobs.Utils.DialogUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -22,6 +24,7 @@ public final class KaliJobs extends JavaPlugin {
 
     private GuiManager guiManager;
     private CVManager cvManager;
+    private HiringManager hiringManager;
 
     //Expansions
     private FancyNPCsExpansion fancyNPCsExpansion;
@@ -37,6 +40,7 @@ public final class KaliJobs extends JavaPlugin {
         cvConfigManager = new CVConfigManager(this);
         jobConfigManager = new JobConfigManager(this);
 
+        hiringManager = new HiringManager(this);
         guiManager = new GuiManager(this);
         cvManager = new CVManager(this);
 
@@ -56,9 +60,11 @@ public final class KaliJobs extends JavaPlugin {
         configManager.reload();
         cvConfigManager.reload();
 
+        //hiringManager.reload();
         guiManager.reload();
         cvManager.reload();
 
+        //Unregistering & registering
         fancyNPCsExpansion.reload();
     }
 
@@ -71,7 +77,6 @@ public final class KaliJobs extends JavaPlugin {
         }
 
         fancyNPCsExpansion = new FancyNPCsExpansion(this);
-        fancyNPCsExpansion.register();
 
         //Skript
         skriptAddon = Skript.instance().registerAddon(KaliJobs.class, getName());
@@ -112,6 +117,9 @@ public final class KaliJobs extends JavaPlugin {
     }
     public CVManager getCvManager() {
         return cvManager;
+    }
+    public HiringManager getHiringManager() {
+        return hiringManager;
     }
 
     public FancyNPCsExpansion getFancyNPCsExpansion() {

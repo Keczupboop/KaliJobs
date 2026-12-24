@@ -1,6 +1,9 @@
 package net.kali.kaliJobs.Configs;
 
+import net.kali.kaliJobs.Data.JobItem;
 import net.kali.kaliJobs.Data.Requirement.*;
+import net.kali.kaliJobs.FancyNPCs.DialogRecord;
+import net.kali.kaliJobs.Utils.DialogUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -18,39 +21,44 @@ public class JobConfig {
     public String id;
     private FileConfiguration config;
 
-    private ItemStack jobItem;
+    //MAIN GUI
+    private JobItem jobItem;
+
+    //GETTING HIRED
     private List<RequirementRecord> requirementRecords;
+    private List<DialogRecord> passedDialog;
+    private List<DialogRecord> failedDialog;
 
     public JobConfig(String id, FileConfiguration config) {
         this.id = id;
         this.config = config;
 
         //All variables
+        //Main gui
         this.jobItem = getItemFromConfig();
+
+        //Getting hired
         this.requirementRecords = getRequirementsFromConfig();
+        this.passedDialog = DialogUtils.getDialogFromConfig(config, "getting-hired.passed", id);
+        this.failedDialog = DialogUtils.getDialogFromConfig(config, "getting-hired.failed", id);
     }
 
-    private ItemStack getItemFromConfig() {
-        ConfigurationSection displaySection = config.getConfigurationSection("display");
+    //=============================================
+    //              MAIN-GUI
+    //=============================================
+    private JobItem getItemFromConfig() {
+        ConfigurationSection displaySection = config.getConfigurationSection("main-gui.display");
 
-        ItemStack item = new ItemStack(Material.valueOf(displaySection.getString("material")));
-
-        List<Component> lore = new ArrayList<>();
-        displaySection.getStringList("lore").forEach(l -> {
-            lore.add(MiniMessage.miniMessage().deserialize(l).decoration(TextDecoration.ITALIC, false));
-        });
-
-        ItemMeta meta = item.getItemMeta();
-        meta.lore(lore);
-
-        meta.displayName(MiniMessage.miniMessage().deserialize(displaySection.getString("display-name")).decoration(TextDecoration.ITALIC, false));
-
-        item.setItemMeta(meta);
-        return item;
+        return new JobItem(Material.valueOf(displaySection.getString("material")),
+                MiniMessage.miniMessage().deserialize(displaySection.getString("display-name")).decoration(TextDecoration.ITALIC, false),
+                displaySection.getStringList("lore"));
     }
 
+    //=============================================
+    //              GETTING-HIRED
+    //=============================================
     private List<RequirementRecord> getRequirementsFromConfig() {
-        List<String> requirementsString = config.getStringList("requirements");
+        List<String> requirementsString = config.getStringList("getting-hired.requirements");
 
         List<RequirementRecord> requirements = new ArrayList<>();
         for (String reqString : requirementsString) {
@@ -92,10 +100,18 @@ public class JobConfig {
         return requirements;
     }
 
-    public ItemStack getJobItem() {
+    //Getters
+    public JobItem getJobItem() {
         return jobItem;
     }
     public List<RequirementRecord> getRequirements() {
         return requirementRecords;
+    }
+
+    public List<DialogRecord> getPassedDialog() {
+        return passedDialog;
+    }
+    public List<DialogRecord> getFailedDialog() {
+        return failedDialog;
     }
 }

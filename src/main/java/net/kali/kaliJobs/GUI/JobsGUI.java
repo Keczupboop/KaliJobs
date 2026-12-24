@@ -1,8 +1,10 @@
 package net.kali.kaliJobs.GUI;
 
 import net.kali.kaliJobs.Configs.JobConfig;
+import net.kali.kaliJobs.Data.HiringStage;
 import net.kali.kaliJobs.Data.JobsGuiInfo;
 import net.kali.kaliJobs.Data.Requirement.RequirementRecord;
+import net.kali.kaliJobs.Managers.HiringManager;
 import net.kali.kaliJobs.Utils.RequirementsUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -14,6 +16,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 
 public class JobsGUI implements InventoryHolder {
     //Pamietac ze jak ktos zamknie inventory to musze usuwac to gowno z mapy
@@ -24,10 +27,13 @@ public class JobsGUI implements InventoryHolder {
     private Inventory guiTemplate;
     private JobsGuiInfo guiInfo;
 
-    public JobsGUI(Player player, JobsGuiInfo guiInfo, Inventory guiTemplate) {
+    private HiringManager hiringManager;
+
+    public JobsGUI(Player player, JobsGuiInfo guiInfo, Inventory guiTemplate, HiringManager hiringManager) {
         this.player = player;
         this.guiInfo = guiInfo;
         this.guiTemplate = guiTemplate;
+        this.hiringManager = hiringManager;
 
         inventory = Bukkit.createInventory(this, 45, guiInfo.title);
         inventory.setContents(guiTemplate.getContents());
@@ -43,7 +49,7 @@ public class JobsGUI implements InventoryHolder {
 
             JobConfig jobConfig = guiInfo.jobConfigs.get(ch);
 
-            setIfChanged(slot, jobConfig.getJobItem());
+            setIfChanged(slot, jobConfig.getJobItem().getItem(player));
         }
 
 //        int pageSize = rewardSlots.size();
@@ -80,20 +86,33 @@ public class JobsGUI implements InventoryHolder {
         }
     }
 
-    public void handleInvClick(int rawSlot) {
+    public void close() {
+        //delete this object from map etc.
+        inventory.close();
+    }
+
+    public void handleInvClick(Player player, int rawSlot) {
+        UUID uuid = player.getUniqueId();
+
         String ch = guiInfo.jobsSlots.getOrDefault(rawSlot, "");
         if (!ch.isEmpty()) {
             JobConfig config = guiInfo.jobConfigs.get(ch);
-            player.sendMessage("Kliknąłeś " + ch + " " + config.id);
 
-            for (RequirementRecord req : config.getRequirements()) {
-                boolean check = RequirementsUtils.parseRequirement(req, player.getUniqueId());
-                if (!check) {
-                    player.sendMessage("Nie przechodzisz testu");
-                    return;
-                }
+            if (hiringManager.getHiringStage(uuid) == HiringStage.SELECTING_JOB) {
+                hiringManager.selectedJob(player, config);
+                close();
+                return;
             }
-            player.sendMessage("Przeszedłeś!");
+//            player.sendMessage("Kliknąłeś " + ch + " " + config.id);
+//
+//            for (RequirementRecord req : config.getRequirements()) {
+//                boolean check = RequirementsUtils.parseRequirement(req, player.getUniqueId());
+//                if (!check) {
+//                    player.sendMessage("Nie przechodzisz testu");
+//                    return;
+//                }
+//            }
+//            player.sendMessage("Przeszedłeś!");
         }
     }
 

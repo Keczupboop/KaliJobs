@@ -19,7 +19,7 @@ public class Listeners implements Listener {
                 return;
             }
 
-            gui.handleInvClick(rawSlot);
+            gui.handleInvClick(player, rawSlot);
         }
     }
 }

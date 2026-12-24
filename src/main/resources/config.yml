@@ -25,14 +25,32 @@ GUI:
       - '   <#ffffff>i ciesz się darmowymi przedmiotami!'
       - ''
 
+FancyNPCs:
+  action-name: "test" #Jeśli to zmienisz to w npcecie musisz zmienić akcje też, automatycznie się nie zmienia
+
+  #Dodać dialog kiedy gracz jest zatrudniony i kiedy nie jest
+  #Zrobić że jak gracz jest zatrudnoony to otwiera mu sie GUI jego pracy i ma przycisk do zobaczenia wszytkich prac albo zeby mial opcje zobacz wszystkie prace w dialogu i zobacz swoja prace
+  dialog:
+    - ticks: 5
+      action: message(6767)
+
+    - ticks: 20
+      action: message(20 ticków opóźnienia)
+
+    - ticks: 40
+      action: message(40 ticków opóźnienia)
+
+    - ticks: 60
+      action: openGUI()
+
 drwal:
   npc-name: "drwal"
   dialog:
     - ticks: 5
-      message: "6767"
+      action: "6767"
 
     - ticks: 20
-      message: "20 ticków opóźnienia"
+      action: "20 ticków opóźnienia"
 
     - ticks: 40
-      message: "40 ticków opóźnienia"
+      action: "40 ticków opóźnienia"

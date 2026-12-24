@@ -22,10 +22,13 @@ public class GuiManager {
     private Inventory jobsGuiTemplate;
     private JobsGuiInfo jobsGuiInfo;
 
+    private HiringManager hiringManager;
+
     private Map<UUID, JobsGUI> guis = new HashMap<>();
 
     public GuiManager(KaliJobs plugin) {
         this.plugin = plugin;
+        this.hiringManager = plugin.getHiringManager();
     }
 
     public void reload() {
@@ -34,7 +37,7 @@ public class GuiManager {
     }
 
     public void openGUI(Player player) {
-        guis.put(player.getUniqueId(), new JobsGUI(player, jobsGuiInfo, jobsGuiTemplate));
+        guis.put(player.getUniqueId(), new JobsGUI(player, jobsGuiInfo, jobsGuiTemplate, hiringManager));
     }
 
     private Inventory makeTemplate() {
